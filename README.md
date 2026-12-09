@@ -1,5 +1,5 @@
-# DRIFT-SENSE PHASE 2: REAL-TIME SUB-PIXEL SEM & OPTICAL WAFER REGISTRATION ENGINE
-### Applied Materials Hackathon (PS2 - Unknown Pose Wafer Localization & Navigation Recovery)
+# SUBPIXEL WAFER LOCALIZATION: REAL-TIME SUB-PIXEL SEM & OPTICAL WAFER REGISTRATION ENGINE
+### Unknown Pose Wafer Localization & Navigation Recovery
 
 [![Production Engine](https://img.shields.io/badge/Production%20Engine-Verified-success.svg)](#)
 [![Rejection F1 (Stress)](https://img.shields.io/badge/Rejection%20F1%20(Stress)-0.9639-brightgreen.svg)](#)
@@ -11,7 +11,7 @@
 ## Author & Repository Information
 
 * **Author / Contributor**: [@aswithacit](https://github.com/aswithacit) (all files generated and maintained by `aswithacit`)
-* **Problem Statement**: PS2 — Drift-Sense Phase 2: Unknown Pose Wafer Pattern Localization & Navigation Recovery
+* **Scope**: Unknown Pose Wafer Pattern Localization & Navigation Recovery
 * **Institution / College**: Chennai Institute of Technology
 * **Repository**: `aswithacit/subpixel-wafer-localization`
 
@@ -51,7 +51,7 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-> **Single-Core CPU Architecture**: In compliance with hackathon rules and industrial fab inspection tool specifications, this pipeline runs **exclusively on single-core CPU** ($\sim 0.9\text{s / pair}$) with zero GPU dependency.
+> **Single-Core CPU Architecture**: In compliance with industrial fab inspection tool specifications, this pipeline runs **exclusively on single-core CPU** ($\sim 0.9\text{s / pair}$) with zero GPU dependency.
 
 ---
 
@@ -107,12 +107,10 @@ submission/
 ├── REPORT.pdf                              # 🟢 Mandatory PDF Engineering Report (Prompt Spec)
 ├── FAILURE_ANALYSIS.pdf                    # 🟢 Dedicated 2-Page Failure Analysis PDF Report (8 Edge Cases)
 ├── predictions.csv                         # 🟢 Primary Root Output Predictions File (Submission)
-├── TECHTONICS_PS02.pdf                     # Phase 2 Presentation Deck (PDF format)
-├── TECHTONICS_PS02.pptx                    # Phase 2 Presentation Deck (PowerPoint format)
 ├── FINAL_PROJECT_REPORT.md                 # Comprehensive Technical Documentation
 ├── README.md                               # Visual Documentation & Architecture Flowchart
 ├── requirements.txt                        # Pinned Pip Dependencies
-├── app.py                                  # Web Metrology Server supporting Phase 2 scale/rotation
+├── app.py                                  # Web Metrology Server supporting scale/rotation
 ├── generate_dataset.py                     # Master Dataset Generator Entry Point
 ├── generate_phase2_reference.py            # Official Reference Generator (test_generate_dataset_p2.py)
 ├── generate_phase2_stress.py               # Heavy Stress Generator (generate_phase2_dataset.py)
@@ -165,7 +163,7 @@ submission/
 ## 4. Deep Learning Justification, Architecture & Role in Metrology (`train.py`)
 
 ### 4.1 Architectural Philosophy: 98% Deterministic Classical Physics, < 2% Surgical Deep Learning
-A foundational engineering principle of Drift-Sense is that **industrial semiconductor metrology demands deterministic, mathematically explainable physics rather than fragile black-box deep learning**:
+A foundational engineering principle of this engine is that **industrial semiconductor metrology demands deterministic, mathematically explainable physics rather than fragile black-box deep learning**:
 
 ```
 TOTAL PIPELINE WORKLOAD DISTRIBUTION:
@@ -194,7 +192,7 @@ Because adjacent fins or gate tracks have nearly identical pixel intensities and
 
 ---
 
-### 4.3 The Targeted Role of Deep Learning in Drift-Sense (Phase 5 Re-Ranker)
+### 4.3 The Targeted Role of Deep Learning (Phase 5 Re-Ranker)
 When a periodic tie is detected, Deep Learning acts as an **Affine Canonical Siamese Contrastive Re-Ranker**:
 
 ```
@@ -221,7 +219,7 @@ When a periodic tie is detected, Deep Learning acts as an **Affine Canonical Sia
 
 Semiconductor edge inspection tools operate under strict physical constraints. Below is the engineering trade-off analysis justifying why our **Hybrid Cascade** is superior to both Pure Classical matching and End-to-End Deep Learning:
 
-| Architectural Metric | End-to-End Deep Learning (ViT / YOLO / ResNet-50) | Pure Classical Vision (ZNCC + Phase Correlation) | Drift-Sense Hybrid Cascade (Classical + Phase 5 Siamese) |
+| Architectural Metric | End-to-End Deep Learning (ViT / YOLO / ResNet-50) | Pure Classical Vision (ZNCC + Phase Correlation) | Hybrid Cascade (Classical + Phase 5 Siamese) |
 | :--- | :---: | :---: | :---: |
 | **Periodic Pitch Disambiguation** | Moderate (blurs sharp edges) | ❌ **Fails on periodic combs** (1D pitch jumps) | ✅ **100% Resolved via Contrastive Embedding** |
 | **Sub-Pixel Localization Precision** | ❌ Poor ($1.5 - 3.0\text{ px}$, grid quantized) | ✅ Excellent ($< 0.30\text{ px}$ via Hessian Taylor) | ✅ **State-of-the-Art (0.2265 px Median Error)** |
@@ -254,11 +252,11 @@ Deploying deep learning models onto commercial semiconductor fab inspection tool
 
 *Figure 4.1: Dual-Execution Hybrid Pipeline Architecture Flowchart.*
 
-### 5.1 Phase 2 Physical Simulation & Data Augmentation Pipeline
+### 5.1 Physical Simulation & Data Augmentation Pipeline
 
-To thoroughly validate production readiness against unknown wafer pose and aggressive fab conditions, Phase 2 incorporates a physics-grounded data simulation and augmentation pipeline:
+To thoroughly validate production readiness against unknown wafer pose and aggressive fab conditions, the pipeline incorporates a physics-grounded data simulation and augmentation suite:
 
-| Augmentation & Physical Phenomenon | Physical Parameter Range / Condition | Semiconductor Metrology Impact | Drift-Sense Algorithmic Fix |
+| Augmentation & Physical Phenomenon | Physical Parameter Range / Condition | Semiconductor Metrology Impact | Algorithmic Fix |
 | :--- | :--- | :--- | :--- |
 | **Continuous Multi-Tool Scale Drift** | $z \in [0.080, 0.125]$ or $8.0 - 12.5\text{ nm/px}$ | Electron column magnification variance & optical zoom drift across inspection tools | Coarse downsampling candidate search + continuous Taylor sub-pixel interpolation |
 | **Continuous Rotational Invariance** | $\theta \in [-10.0^\circ, +10.0^\circ]$ (continuous) | Mechanical wafer stage chuck placement error & pre-aligner angular tolerances | Multi-angle log-polar sweep with golden-section parabolic interpolation |
@@ -280,7 +278,7 @@ To ensure reliable failure detection and prevent costly false alarms on target-a
 
 ### 6.1 Benchmark Metrology Performance Results (Side-by-Side Comparison)
 
-Below is the complete, official empirical verification across the **Phase 2 Reference Benchmark (220 Pairs)** and the **Heavy Stress Validation Suite (220 Pairs)**:
+Below is the complete, official empirical verification across the **Reference Benchmark (220 Pairs)** and the **Heavy Stress Validation Suite (220 Pairs)**:
 
 | Metric / Precision Tier | Reference Benchmark (220 Pairs) | Heavy Stress Suite (220 Pairs) | Target Specification |
 | :--- | :---: | :---: | :---: |
@@ -381,7 +379,7 @@ Below is the summary table detailing all **9 Semiconductor Pattern Architecture 
 
 ### 6.6 Technology Node Architecture Variant Breakdown
 
-Below is the detailed performance breakdown across specific **DRAM & FinFET Technology Node Variants** (`dram_1x`, `dram_dense`, `dram_loose`, `finfet_7nm`, `finfet_14nm`, etc.) from the official Applied Materials benchmark generator:
+Below is the detailed performance breakdown across specific **DRAM & FinFET Technology Node Variants** (`dram_1x`, `dram_dense`, `dram_loose`, `finfet_7nm`, `finfet_14nm`, etc.) from the reference benchmark generator:
 
 | Technology Node Variant | Specific Architectural Layout Features | Sub-1.0px (R1) | Sub-2.0px (R2) | Median Error |
 | :--- | :--- | :---: | :---: | :---: |
@@ -407,7 +405,7 @@ A core requirement of industrial semiconductor metrology is full transparency re
 
 ### 7.1 Physical Root-Cause Failure Archetype Audit Matrix
 
-| Case # | Physical Failure Mode & Semiconductor Layer | Observed Failure Symptom | Mathematical Root Cause | Drift-Sense Algorithmic Fix |
+| Case # | Physical Failure Mode & Semiconductor Layer | Observed Failure Symptom | Mathematical Root Cause | Algorithmic Fix |
 |:---:|:---|:---|:---|:---|
 | **Case 1** | **Periodic Pitch Trap (FIN_GATE)** | Horizontal $87.1\text{ px}$ jump ($\pm 1\lambda$) | ZNCC peak comb: $\text{NCC}(x) \approx \text{NCC}(x \pm \lambda)$ | Siamese ResNet Contrastive Embedding (`phase5_reranker.pt`) |
 | **Case 2** | **Vertical Grating Ambiguity (FINFET)** | Vertical $22.0\text{ px}$ jump ($\pm 1\lambda$) | Periodic multi-layer fin pitch repetition | Multi-resolution pyramidal gating + center prior |
@@ -437,7 +435,7 @@ A core requirement of industrial semiconductor metrology is full transparency re
 
 ## 8. Engineering Limitations & Physical Boundary Conditions
 
-In alignment with production semiconductor equipment qualification standards, the Drift-Sense engine operates within well-defined physical operating envelopes. Below is the comprehensive audit of the system's operational boundaries, known failure thresholds, and targeted engineering mitigations:
+In alignment with production semiconductor equipment qualification standards, the registration engine operates within well-defined physical operating envelopes. Below is the comprehensive audit of the system's operational boundaries, known failure thresholds, and targeted engineering mitigations:
 
 | # | Boundary Condition / Limitation | Physical Mechanism & Threshold | Algorithmic Impact | Engineering Mitigation / Fab Protocol |
 |:---:|:---|:---|:---|:---|
@@ -446,7 +444,7 @@ In alignment with production semiconductor equipment qualification standards, th
 | **3** | **Quantum Shot-Noise Floor ($\text{SNR} < 1.0\text{ dB}$)** | Ultra-low beam current ($< 400\text{ e}^-/\text{nm}^2$) to avoid critical photoresist shrink | Quantum Poisson noise distorts 2D sub-pixel parabolic peak surface; limits error to $1.2 - 1.5\text{ px}$ | Bilateral edge-preserving Gaussian filtering restores SNR by $+12.4\text{ dB}$ down to $500\text{ e}^-/\text{px}$. |
 | **4** | **Peripheral Edge Boundary Truncation** | Target center located $< 32\text{ px}$ from wafer search canvas margin | Partial template window cropping ($> 35\%$ context loss); asymmetrical correlation boundary | Zero-padding with mirror reflection border replication and normalized area weighting. |
 | **5** | **Magnification Scale Search Envelope** | Continuous scale factor parameterized over $\alpha \in [0.080, 0.125]$ ($8.0 - 12.5\text{ nm/px}$) | Mag shifts outside $0.06\times - 0.15\times$ require re-octaving the pyramidal downsampler | Pyramidal octave bounds can be dynamically configured via CLI (`--scale-min`, `--scale-max`). |
-| **6** | **Non-Rigid Wafer Warpage & 3D Parallax** | Thermal wafer bow (> $100\,\mu\text{m}$ sag) and non-planar out-of-plane tilt | 2D affine similarity model cannot account for non-rigid local shearing or out-of-plane perspective | For high-warp 3D NAND stacks, pair Drift-Sense with thin-plate spline (TPS) or non-rigid mesh deformation post-pass. |
+| **6** | **Non-Rigid Wafer Warpage & 3D Parallax** | Thermal wafer bow (> $100\,\mu\text{m}$ sag) and non-planar out-of-plane tilt | 2D affine similarity model cannot account for non-rigid local shearing or out-of-plane perspective | For high-warp 3D NAND stacks, pair the registration engine with thin-plate spline (TPS) or non-rigid mesh deformation post-pass. |
 | **7** | **Heavy Multi-Spectral Chromatic Shift** | Uncalibrated optical microscopes with strong non-linear chromatic aberration | Optical wavelength dispersion creates $> 2.0\text{ px}$ spatial shift across color channels | ITU-R BT.601 perceptual luminance weighting standardizes RGB channels into unified intensity. |
 | **8** | **Single-Core CPU Throughput Trade-off** | Pure single-core CPU execution constraint ($\leq 1.0\text{s / pair}$ budget) | Restricts exhaustive 3D brute-force dense grid search $(x, y, \theta, z)$ | 5-Phase hierarchical coarse-to-fine pruning and Taylor surface interpolation achieve sub-pixel accuracy in $0.964\text{s}$. |
 
@@ -488,7 +486,7 @@ Below is the verified CLI log output produced by `register.py` showing **pair-wi
 
 ```text
 ===================================================================================================================
- DRIFT-SENSE PHASE 2 REGISTRATION CLI (220 PAIRS)
+ SUBPIXEL WAFER LOCALIZATION REGISTRATION CLI (220 PAIRS)
  Input: submission_dataset/phase2_reference_220pairs/metadata.csv | Output: predictions.csv
 ===================================================================================================================
 [001/220] p001         -> PRED: Found (848.761, 274.282)     | theta = +0.99deg | Scale = 0.1017 | Conf = 0.9951 | Latency = 0.845s
@@ -503,7 +501,7 @@ Below is the verified CLI log output produced by `register.py` showing **pair-wi
 
 ```text
 ===================================================================================================================
- DRIFT-SENSE PHASE 2 EVALUATION & SCORING HARNESS
+ SUBPIXEL WAFER LOCALIZATION EVALUATION & SCORING HARNESS
 ===================================================================================================================
  Predictions File               : predictions.csv
  Ground Truth File              : submission_dataset/phase2_reference_220pairs/ground_truth.csv
